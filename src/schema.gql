@@ -1,0 +1,109 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateStudentInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  phoneNumber: String
+}
+
+input CreateUserInput {
+  email: String!
+  name: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createStudent(createStudentInput: CreateStudentInput!): Student!
+  createUser(createUserInput: CreateUserInput!): User!
+  removeStudent(id: String!): Student!
+  removeUser(id: Int!): User!
+  updateStudent(updateStudentInput: UpdateStudentInput!): Student!
+}
+
+type PaginatedStudents {
+  """Lista de estudiantes"""
+  data: [Student!]!
+
+  """Metadata de paginación"""
+  meta: PaginationMeta!
+}
+
+type PaginationMeta {
+  """Indica si hay una página siguiente"""
+  hasNextPage: Boolean!
+
+  """Indica si hay una página anterior"""
+  hasPreviousPage: Boolean!
+
+  """Límite de items por página"""
+  limit: Int!
+
+  """Página actual"""
+  page: Int!
+
+  """Total de registros en la base de datos"""
+  total: Int!
+
+  """Total de páginas disponibles"""
+  totalPages: Int!
+}
+
+type Query {
+  student(id: String!): Student!
+  studentStats: StudentStats!
+  students(limit: Int = 10, page: Int = 1, search: String, status: StudentStatus): PaginatedStudents!
+  user(id: Int!): User!
+  users: [User!]!
+}
+
+type Student {
+  createdAt: DateTime!
+  email: String!
+  firstName: String!
+  id: String!
+  lastName: String!
+  phoneNumber: String
+  status: StudentStatus!
+  updatedAt: DateTime!
+}
+
+type StudentStats {
+  """Total de estudiantes activos (ENABLED)"""
+  active: Int!
+
+  """Total de estudiantes inactivos (DISABLED)"""
+  inactive: Int!
+
+  """Total de estudiantes en el sistema"""
+  total: Int!
+}
+
+"""Estado del estudiante (activado/desactivado)"""
+enum StudentStatus {
+  DISABLED
+  ENABLED
+}
+
+input UpdateStudentInput {
+  email: String
+  firstName: String
+  id: String!
+  lastName: String
+  phoneNumber: String
+  status: StudentStatus
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  id: Int!
+  name: String
+  updatedAt: DateTime!
+}
